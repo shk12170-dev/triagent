@@ -1,5 +1,8 @@
 # Triagent — 오픈소스 이슈 자동 대응 에이전트
 
+- 배포 주소: https://triagent-phi.vercel.app
+- 소스: https://github.com/shk12170-dev/triagent
+
 ## 참고 논문
 클라우드 네이티브 오픈소스 프로젝트에서 활성 기여자 수와 이슈 처리 시간의 관계
 
@@ -17,7 +20,7 @@ pip install -r requirements.txt
 uvicorn main:app --reload
 ```
 
-서버가 뜨면 브라우저에서 `http://localhost:8000` 접속 — 기존 HTML 대시보드를 바로 확인할 수 있다.
+서버가 뜨면 브라우저에서 `http://localhost:8000` 접속 — `static/`에 빌드된 React 대시보드를 바로 확인할 수 있다.
 
 ### 2) 프론트엔드 (React, `frontend/`)
 
@@ -38,7 +41,7 @@ cd frontend
 npm run build
 ```
 
-`frontend/dist/`에 결과물이 생성된다 (별도 정적 호스팅에 배포하거나 FastAPI에서 서빙 가능).
+`static/`에 결과물이 생성된다 (`vite.config.js`의 `outDir: '../static'`). FastAPI가 이 폴더를 그대로 서빙한다.
 
 ### 프론트엔드 소스를 직접 수정하고 싶다면
 
@@ -74,7 +77,7 @@ npm run build    # ../static 에 정적 파일로 빌드 (백엔드가 서빙)
 ## 폴더 구조
 
 ```text
-issue-triage-api/
+triagent/
 ├── main.py            FastAPI 서버 로직 및 API 엔드포인트, static/ 서빙
 ├── static/             React 빌드 결과물 (커밋되어 있어 바로 실행 가능)
 │   ├── index.html
