@@ -70,18 +70,6 @@ def dashboard():
     return FileResponse(INDEX_HTML_PATH)
 
 
-if FRONTEND_DIST_DIR.is_dir():
-    app.mount("/assets", StaticFiles(directory=FRONTEND_DIST_DIR / "assets"), name="frontend-assets")
-
-    @app.get("/", response_class=FileResponse)
-    def dashboard():
-        return FileResponse(FRONTEND_INDEX_HTML)
-else:
-    @app.get("/", response_class=FileResponse)
-    def dashboard():
-        return FileResponse(INDEX_HTML_PATH)
-
-
 @app.post("/api/triage", response_model=TriageResponse)
 def triage_issue(payload: IssueWebhook) -> TriageResponse:
     status_before = f'"{payload.issue_title}" 이슈 미배정 · 대기 중 (담당팀 없음)'
